@@ -164,8 +164,11 @@ footer p{max-width:68ch}
 @media(max-width:650px){
   .top-inner,.shell{width:calc(100% - 24px)}.top-inner{grid-template-columns:1fr 1fr;gap:0;min-height:57px}.brand{font-size:18px}.brand img{width:30px;height:30px}
   nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:4px}nav a{padding:11px 3px;font-size:.85rem}.balance{margin-block:7px}.page-head{padding:25px 0 18px}
-  .workbench{grid-template-columns:1fr 1fr}.bench-center{grid-row:1;grid-column:1/-1;border:0;border-bottom:1px solid var(--line)}.bench-side{padding:10px;gap:8px}.target-side{border-left:1px solid var(--line)}
-  .bench-title h2{font-size:1.03rem}.empty-slot,.target-card,.stake-stack{min-height:125px}.target-card{grid-template-rows:75px auto auto}.target-image img{height:74px}.scrap-field,.bench-total{flex-wrap:wrap}.scrap-field input{width:100%}
+  .workbench{grid-template-columns:minmax(0,1fr)}.bench-center{grid-row:1;border:0;border-bottom:1px solid var(--line)}
+  .bench-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:8px}.target-side{border-top:1px solid var(--line)}
+  .bench-title,.bench-total,#stake-preview,#target-preview{grid-column:1/-1}.target-side .dashed{grid-column:1/-1}
+  .bench-title h2{font-size:1.03rem}.empty-slot,.target-card,.stake-stack{min-height:88px}.empty-slot{grid-auto-flow:column;align-items:center}.target-card{grid-template-rows:75px auto auto}.target-image img{height:74px}
+  .scrap-field{min-width:0;flex-wrap:wrap}.scrap-field input{width:100%;min-height:36px}
   .wheel-shell{width:min(80%,240px)}.catalog{padding-top:22px}.filter-panel{grid-template-columns:minmax(0,1fr) auto}.search{grid-column:1/-1}.filter-panel select{max-width:100%}
   .cards,.chooser-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.card-bottom .button{min-height:42px}.chooser-item{grid-template-columns:minmax(0,1fr) 33px}.chooser-item .tiny-image{display:none}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-grid,.rewards-grid{grid-template-columns:1fr}.profile-banner form{margin-left:0}footer.shell{flex-direction:column}
