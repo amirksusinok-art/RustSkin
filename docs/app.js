@@ -186,8 +186,9 @@ function catalogSection(title, subtitle = '') {
 }
 
 function browse() {
-  return current === 'shop' ? headline('Магазин','Собирайте виртуальную коллекцию за Scrap.') + catalogSection('Все предметы') :
-    headline('Инвентарь','Управляйте коллекцией и добавляйте предметы в ставку.') + catalogSection('Моя коллекция');
+  if (current==='shop') return headline('Магазин','Собирайте виртуальную коллекцию за Scrap.') + catalogSection('Все предметы');
+  return headline('Инвентарь','Управляйте коллекцией и добавляйте предметы в ставку.') + catalogSection('Моя коллекция') +
+    (state ? historyPanel('История предметов',state.history.filter(entry=>['buy','upgrade'].includes(entry.type)),true) : '');
 }
 
 function filterBar() {
@@ -261,10 +262,16 @@ function profile() {
         return `<li>${label}<span>${set.filter(item=>state.inventory[item.id]).length} / ${set.length}</span></li>`;
       }).join('')}</ul><a href="#shop">В магазин ↗</a></section>
     </div>
-    <section class="panel history"><h2>История операций</h2><ol class="simple-list">${state.history.map(entry=>{
-      const delta = entry.amount ? `${entry.amount>0?'+':'−'}${cash(Math.abs(entry.amount))}` : '—';
-      return `<li><div><strong>${e(entry.label)}</strong><small>${formatDate.format(new Date(entry.timestamp))}</small></div><div>${delta}<small>Баланс ${cash(entry.balance)}</small></div></li>`;
-    }).join('')}</ol></section>`;
+    ${historyPanel('История операций',state.history)}`;
+}
+
+function historyPanel(title, entries, inventory = false) {
+  return `<section class="panel history" aria-label="${title}"><h2>${title}</h2>${entries.length ? `<ol class="simple-list">${entries.map(entry=>{
+    const delta = entry.amount ? `${entry.amount>0?'+':'−'}${cash(Math.abs(entry.amount))}` : '—';
+    const used = entry.items ? Object.entries(entry.items).map(([id,quantity])=>`${catalog.get(id)?.name || id} ×${quantity}`).join(', ') : '';
+    return `<li><div><strong>${e(entry.label)}</strong>${used ? `<small>Ставка · ${e(used)}</small>` : ''}<small>${formatDate.format(new Date(entry.timestamp))}</small></div>
+    ${inventory ? '' : `<div>${delta}<small>Баланс ${cash(entry.balance)}</small></div>`}</li>`;
+  }).join('')}</ol>` : '<p>Операций пока нет.</p>'}</section>`;
 }
 
 function rewards() {
@@ -468,7 +475,8 @@ function filterInput(event) {
   const field = event.target;
   const f = filters[current];
   if (f && Object.hasOwn(f,field.name) && field.closest('.filter-panel')) {
-    if (field.type==='checkbox' && event.type!=='change') return;
+    const updateEvent = field.matches('select, input[type="checkbox"]') ? 'change' : 'input';
+    if (event.type!==updateEvent) return;
     f[field.name] = field.type==='checkbox'?field.checked:field.value;
     f.limit = 12;
     renderCatalog();
