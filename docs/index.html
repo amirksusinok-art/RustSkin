@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141412">
+  <meta name="description" content="RustSkin — независимый симулятор коллекционирования и апгрейда виртуальных скинов за Scrap.">
+  <title>RustSkin — Станция апгрейда</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К основному содержимому</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#upgrade"><img src="./assets/mark.svg" alt="" width="34" height="34"><span>RUST<span>SKIN</span></span></a>
+      <nav aria-label="Разделы сайта">
+        <a href="#upgrade">Апгрейд</a><a href="#shop">Магазин</a><a href="#inventory">Инвентарь</a><a href="#profile">Профиль</a>
+      </nav>
+      <a class="balance" href="#rewards" aria-label="Получить бесплатный Scrap"><span class="coin" aria-hidden="true">◆</span><strong id="balance">—</strong><span>Scrap</span><b aria-hidden="true">+</b></a>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <div id="connection" class="notice" role="status" hidden></div>
+    <div id="screen"></div>
+  </main>
+  <footer class="shell">
+    <div class="footer-brand"><img src="./assets/mark.svg" alt="" width="22" height="22"> RUSTSKIN</div>
+    <p>Scrap и предметы существуют только в симуляторе и не имеют денежной стоимости. RustSkin — независимый фанатский проект, не связанный с Facepunch Studios или Valve.</p>
+  </footer>
+  <div id="alert" class="toast" role="status" hidden></div>
+  <noscript>Для RustSkin необходимо включить JavaScript.</noscript>
+</body>
+</html>
